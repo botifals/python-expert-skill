@@ -1,0 +1,16 @@
+{
+  "name": "python-expert-skill",
+  "version": "1.0.0",
+  "description": "Skill Cline untuk membantu AI menulis kode Python tingkat ahli dengan topologi terstruktur dan pemisahan concern. Installable via npx skills add.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node -e \"const s = require('./index.js'); console.log(JSON.stringify(s.getCategories(), null, 2))\""
+  },
+  "keywords": ["cline", "skill", "python", "expert", "programming", "topology"],
+  "author": "botifals",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/botifals/python-expert-skill.git"
+  }
+}
