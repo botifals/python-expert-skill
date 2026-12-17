@@ -1,14 +1,13 @@
 /**
-
  * Python Expert Skill - Entry Point dengan Topologi Terstruktur
-
+ *
  * Arsitektur:
  *   run(args)           -> Entry point & router utama
  *   getCategory()       -> Router ke modul/domain Python
  *   getBestPractice()   -> Pedoman standar kode (PEP, dll.)
  *   getCodePattern()    -> Pola kode reusable untuk setiap domain
  *   validateCode()      -> Validasi kode terhadap best practice
-
+ *
  * Dependency produksi: Tidak ada (pure Node.js)
  */
 
@@ -74,6 +73,21 @@ const PYTHON_MODULES = {
     'pep8', 'pep20', 'pep257', 'code_review', 'naming_convention',
     'docstring', 'comment_guide', 'refactoring', 'code_smell',
     'security', 'tooling', 'packaging', 'ci_cd'
+  ],
+  web_framework: [
+    'flask', 'fastapi', 'django', 'routing', 'templates', 'middleware'
+  ],
+  database: [
+    'sqlalchemy', 'psycopg2', 'sqlite3', 'connection_pool', 'migration'
+  ],
+  data_science: [
+    'pandas', 'numpy', 'matplotlib', 'seaborn', 'scikit-learn', 'dataframe'
+  ],
+  api_client: [
+    'requests', 'httpx', 'aiohttp', 'rest_api', 'graphql', 'webhook'
+  ],
+  deployment: [
+    'docker', 'github_actions', 'gunicorn', 'ci_cd_pipeline', 'container'
   ]
 };
 
@@ -150,6 +164,44 @@ function getBestPractice(category, topic = null) {
       pep8: 'Ikuti PEP 8 untuk gaya penulisan kode Python.',
       pep20: 'Ingat Zen of Python: "Beautiful is better than ugly. Explicit is better than implicit."',
       pep257: 'Tulis docstring untuk setiap modul, class, dan fungsi publik.'
+    },
+    web_framework: {
+      flask: 'Gunakan Flask untuk aplikasi sederhana dan mikro. Gunakan blueprint untuk organisasi kode.',
+      fastapi: 'Gunakan FastAPI untuk API modern dengan type hints dan dokumentasi otomatis (Swagger/OpenAPI).',
+      django: 'Gunakan Django untuk aplikasi besar dengan built-in admin, ORM, dan auth.',
+      routing: 'Definisikan route yang jelas dan gunakan parameter URL yang deskriptif.',
+      templates: 'Gunakan template engine (Jinja2) untuk memisahkan logika dari tampilan.',
+      middleware: 'Gunakan middleware untuk fungsi yang menyilang kegunaan (logging, auth, rate limiting).'
+    },
+    database: {
+      sqlalchemy: 'Gunakan SQLAlchemy ORM untuk interaksi database yang portable dan aman.',
+      psycopg2: 'Gunakan psycopg2 untuk koneksi PostgreSQL dengan parameterized query untuk mencegah SQL injection.',
+      sqlite3: 'Gunakan sqlite3 untuk database file sederhana tanpa server.',
+      connection_pool: 'Gunakan connection pool untuk mengelola koneksi database secara efisien.',
+      migration: 'Gunakan alembic untuk migrasi skema database secara terstruktur.'
+    },
+    data_science: {
+      pandas: 'Gunakan pandas untuk manipulasi dan analisis data terstruktur (DataFrame).',
+      numpy: 'Gunakan numpy untuk komputasi numerik dan array multi-dimensi.',
+      matplotlib: 'Gunakan matplotlib untuk visualisasi data statis.',
+      seaborn: 'Gunakan seaborn untuk visualisasi statistik yang lebih indah.',
+      'scikit-learn': 'Gunakan scikit-learn untuk machine learning klasik (klasifikasi, regresi, clustering).',
+      dataframe: 'Gunakan DataFrame pandas untuk operasi data tabular yang efisien.'
+    },
+    api_client: {
+      requests: 'Gunakan requests untuk HTTP client sederhana dan sinkron.',
+      httpx: 'Gunakan httpx untuk HTTP client yang mendukung async dan HTTP/2.',
+      aiohttp: 'Gunakan aiohttp untuk HTTP client async yang berkesinambungan.',
+      rest_api: 'Gunakan metode HTTP yang tepat (GET, POST, PUT, DELETE, PATCH) sesuai operasi.',
+      graphql: 'Gunakan GraphQL untuk query data yang fleksibel dari satu endpoint.',
+      webhook: 'Gunakan webhook untuk notifikasi real-time dari layanan eksternal.'
+    },
+    deployment: {
+      docker: 'Gunakan Docker untuk containerisasi aplikasi agar konsisten di semua environment.',
+      github_actions: 'Gunakan GitHub Actions untuk CI/CD otomatis (test, build, deploy).',
+      gunicorn: 'Gunakan Gunicorn sebagai WSGI server untuk deployment aplikasi Python produksi.',
+      ci_cd_pipeline: 'Bangun pipeline CI/CD yang menjalankan test, lint, dan deploy otomatis.',
+      container: 'Gunakan container (Docker) untuk isolasi dependensi dan konsistensi deployment.'
     }
   };
 
@@ -294,6 +346,76 @@ function getCodePattern(category, topic) {
       refactoring: {
         code: '# Sebelum: Fungsi terlalu panjang\ndef process(data):\n    result = []\n    for item in data:\n        if item > 0:\n            result.append(item * 2)\n        else:\n            result.append(0)\n    return result\n\n# Sesudah: Dibagi menjadi fungsi kecil\ndef transform_item(item):\n    return item * 2 if item > 0 else 0\n\ndef process(data):\n    return [transform_item(item) for item in data]\n',
         description: 'Pola refactoring: bagi fungsi besar menjadi fungsi kecil yang fokus.'
+      }
+    },
+    web_framework: {
+      flask: {
+        code: 'from flask import Flask, jsonify, request\n\napp = Flask(__name__)\n\n@app.route("/api/items", methods=["GET"])\ndef get_items():\n    items = [{"id": 1, "name": "Item 1"}]\n    return jsonify(items)\n\n@app.route("/api/items", methods=["POST"])\ndef create_item():\n    data = request.get_json()\n    return jsonify(data), 201\n\nif __name__ == "__main__":\n    app.run(debug=True)\n',
+        description: 'Pola aplikasi Flask sederhana dengan route GET dan POST.'
+      },
+      fastapi: {
+        code: 'from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\n@app.get("/items")\ndef read_items():\n    return [{"name": "Item 1", "price": 10.0}]\n\n@app.post("/items")\ndef create_item(item: Item):\n    return item\n',
+        description: 'Pola aplikasi FastAPI dengan Pydantic model dan automatic API docs.'
+      },
+      django: {
+        code: 'from django.http import JsonResponse\nfrom django.views.decorators.http import require_http_methods\n\n@require_http_methods(["GET"])\ndef item_list(request):\n    items = [{"id": 1, "name": "Item 1"}]\n    return JsonResponse(items, safe=False)\n',
+        description: 'Pola aplikasi Django dengan view dan JSON response.'
+      }
+    },
+    database: {
+      sqlalchemy: {
+        code: 'from sqlalchemy import create_engine, Column, Integer, String\nfrom sqlalchemy.ext.declarative import declarative_base\nfrom sqlalchemy.orm import sessionmaker\n\nBase = declarative_base()\n\nclass Item(Base):\n    __tablename__ = "items"\n    id = Column(Integer, primary_key=True)\n    name = Column(String(100))\n\nengine = create_engine("sqlite:///example.db")\nBase.metadata.create_all(engine)\nSession = sessionmaker(bind=engine)\nsession = Session()\n\n# Query\nitems = session.query(Item).all()\n',
+        description: 'Pola SQLAlchemy ORM dengan model dan query dasar.'
+      },
+      sqlite3: {
+        code: 'import sqlite3\n\nconn = sqlite3.connect("example.db")\ncursor = conn.cursor()\n\ncursor.execute("CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT)")\ncursor.execute("INSERT INTO items (name) VALUES (?)", ("Item 1",))\nconn.commit()\n\ncursor.execute("SELECT * FROM items")\nrows = cursor.fetchall()\nconn.close()\n',
+        description: 'Pola sqlite3 untuk database file sederhana.'
+      },
+      psycopg2: {
+        code: 'import psycopg2\n\nconn = psycopg2.connect(\n    host="localhost",\n    database="mydb",\n    user="myuser",\n    password="mypassword"\n)\ncursor = conn.cursor()\n\ncursor.execute("SELECT * FROM items WHERE id = %s", (1,))\nrow = cursor.fetchone()\nconn.close()\n',
+        description: 'Pola psycopg2 untuk koneksi PostgreSQL dengan parameterized query.'
+      }
+    },
+    data_science: {
+      pandas: {
+        code: 'import pandas as pd\n\ndf = pd.DataFrame({\n    "name": ["Alice", "Bob", "Charlie"],\n    "age": [25, 30, 35],\n    "city": ["NYC", "LA", "Chicago"]\n})\n\n# Filter\nadults = df[df["age"] >= 30]\n\n# Group by\navg_age_by_city = df.groupby("city")["age"].mean()\n\nprint(adults)\nprint(avg_age_by_city)\n',
+        description: 'Pola pandas untuk manipulasi dan analisis data terstruktur.'
+      },
+      numpy: {
+        code: 'import numpy as np\n\narr = np.array([1, 2, 3, 4, 5])\n\n# Operasi vektor\nsquared = arr ** 2\nmean_val = np.mean(arr)\n\nprint(squared)\nprint(mean_val)\n',
+        description: 'Pola numpy untuk komputasi numerik dan array multi-dimensi.'
+      },
+      matplotlib: {
+        code: 'import matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4, 5]\ny = [2, 4, 6, 8, 10]\n\nplt.plot(x, y, marker="o")\nplt.title("Contoh Plot")\nplt.xlabel("X")\nplt.ylabel("Y")\nplt.grid(True)\nplt.show()\n',
+        description: 'Pola matplotlib untuk visualisasi data statis.'
+      }
+    },
+    api_client: {
+      requests: {
+        code: 'import requests\n\nresponse = requests.get("https://api.example.com/items", timeout=10)\n\nif response.status_code == 200:\n    data = response.json()\n    print(data)\nelse:\n    print(f"Error: {response.status_code}")\n',
+        description: 'Pola requests untuk HTTP client sederhana dan sinkron.'
+      },
+      httpx: {
+        code: 'import httpx\n\nwith httpx.Client() as client:\n    response = client.get("https://api.example.com/items", timeout=10.0)\n    data = response.json()\n    print(data)\n',
+        description: 'Pola httpx untuk HTTP client yang mendukung async dan HTTP/2.'
+      },
+      aiohttp: {
+        code: 'import aiohttp\nimport asyncio\n\nasync def fetch_items():\n    async with aiohttp.ClientSession() as session:\n        async with session.get("https://api.example.com/items") as resp:\n            data = await resp.json()\n            print(data)\n\nasyncio.run(fetch_items())\n',
+        description: 'Pola aiohttp untuk HTTP client async yang berkesinambungan.'
+      }
+    },
+    deployment: {
+      docker: {
+        code: '# Dockerfile\nFROM python:3.11-slim\n\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\n\nEXPOSE 8000\nCMD ["gunicorn", "app:app", "--bind", "0.0.0.0:8000"]\n',
+        description: 'Pola Dockerfile untuk containerisasi aplikasi Python.'
+      },
+      github_actions: {
+        code: '# .github/workflows/ci.yml\nname: CI\n\non: [push, pull_request]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n      - name: Set up Python\n        uses: actions/setup-python@v4\n        with:\n          python-version: 3.11\n      - name: Install dependencies\n        run: pip install -r requirements.txt\n      - name: Run tests\n        run: pytest\n',
+        description: 'Pola GitHub Actions untuk CI/CD otomatis.'
+      },
+      gunicorn: {
+        code: '# Perintah menjalankan aplikasi dengan Gunicorn\ngunicorn -w 4 -b 0.0.0.0:8000 app:app\n\n# Dengan file konfigurasi gunicorn.conf.py\nbind = "0.0.0.0:8000"\nworkers = 4\ntimeout = 120\n',
+        description: 'Pola Gunicorn sebagai WSGI server untuk deployment produksi.'
       }
     }
   };

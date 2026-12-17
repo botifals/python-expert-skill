@@ -57,17 +57,22 @@ python-expert-skill/
 |----------|-------------|--------------|
 | `basics` | Sintaks dasar | variabel, tipe data, operator, string formatting |
 | `control_flow` | Pengontrol alur | if/elif/else, for, while, match-case, break/continue |
-| `data_structures` | Struktur data | list, dict, set, tuple, list/dict/set comprehension |
+| `data_structures` | Struktur data | list, dict, set, tuple, comprehensions |
 | `functions` | Fungsi & dekorator | def, lambda, args/kwargs, decorator, generator, yield |
-| `oop` | Pemrograman berorientasi objek | class, inheritance, polymorphism, encapsulation, abstract class |
-| `async` | Pemrograman asinkron | asyncio, async/await, async for, async with, Task |
+| `oop` | Pemrograman berorientasi objek | class, inheritance, polymorphism, encapsulation |
+| `async` | Pemrograman asinkron | asyncio, async/await, async for, async with |
 | `error_handling` | Penanganan error | try/except/finally, custom exception, context manager |
 | `file_io` | Input/output file | open(), with, pathlib, JSON, CSV, pickle |
-| `modules_packages` | Modul & paket | import, __init__.py, pip, venv, __name__ == "__main__" |
+| `modules_packages` | Modul & paket | import, __init__.py, pip, venv |
 | `testing` | Pengujian | unittest, pytest, mock, fixture, test coverage |
 | `performance` | Optimasi | profiling, cProfile, memory_profiler, algoritma efisien |
 | `typing` | Statis typing | type hints, mypy, TypedDict, Protocol, Generic |
 | `best_practices` | Standar kode | PEP 8, PEP 20, PEP 257, code review checklist |
+| `web_framework` | Web Framework | flask, fastapi, django, routing, templates |
+| `database` | Database | sqlalchemy, psycopg2, sqlite3, connection_pool |
+| `data_science` | Data Science | pandas, numpy, matplotlib, seaborn, scikit-learn |
+| `api_client` | API Client | requests, httpx, aiohttp, rest_api, graphql |
+| `deployment` | Deployment | docker, github_actions, gunicorn, ci_cd_pipeline |
 
 ## Langkah Eksekusi Skill
 

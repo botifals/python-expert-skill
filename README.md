@@ -4,7 +4,7 @@ Skill Cline untuk membantu AI menulis kode Python tingkat ahli dengan topologi t
 
 ## Fitur
 
-- **12 kategori modul Python**: basics, control_flow, data_structures, functions, oop, async, error_handling, file_io, modules_packages, testing, performance, typing, best_practices
+- **18 kategori modul Python**: basics, control_flow, data_structures, functions, oop, async, error_handling, file_io, modules_packages, testing, performance, typing, best_practices, web_framework, database, data_science, api_client, deployment
 - **Router terstruktur**: `run(args)` menerima module + action, lalu route ke fungsi yang sesuai
 - **Best practice database**: Pedoman PEP 8, PEP 20, PEP 257 untuk setiap kategori
 - **Code patterns**: Contoh kode reusable untuk setiap topik (class, decorator, generator, async/await, try/except, pytest, dll.)
